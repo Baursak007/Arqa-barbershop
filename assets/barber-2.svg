@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#241e1c"/>
+      <stop offset="100%" stop-color="#120e0d"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eed58c"/>
+      <stop offset="100%" stop-color="#b88918"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="url(#bg2)"/>
+  <circle cx="100" cy="78" r="42" fill="#382e2b"/>
+  <!-- Head & Haircut Side Part -->
+  <path d="M64 78 C64 52 80 40 100 40 C120 40 136 52 136 78 C136 90 132 102 124 110 C114 118 86 118 76 110 C68 102 64 90 64 78 Z" fill="#d8af8c"/>
+  <!-- Classic Side-part Slick Hair -->
+  <path d="M60 62 C62 38 82 26 106 28 C128 30 144 42 140 64 C132 50 112 44 94 48 C78 52 66 58 60 62 Z" fill="#2b1a15"/>
+  <!-- Designer Stubble Beard & Mustache -->
+  <path d="M76 90 C82 96 92 100 100 100 C108 100 118 96 124 90 C126 102 118 116 100 120 C82 116 74 102 76 90 Z" fill="#2b1a15"/>
+  <!-- Black Denim Barber Vest -->
+  <path d="M42 178 C42 144 66 132 100 132 C134 132 158 144 158 178 Z" fill="#1c1917"/>
+  <!-- Razor Gold Emblem -->
+  <circle cx="160" cy="40" r="18" fill="#1c1917" stroke="url(#gold2)" stroke-width="2"/>
+  <path d="M152 44 L168 36" stroke="url(#gold2)" stroke-width="3" stroke-linecap="round"/>
+</svg>

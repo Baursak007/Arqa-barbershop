@@ -71,3 +71,10 @@ git push -u origin new-design   # отправить ветку
 
 ## Для каждого клиента
 Делай отдельный репозиторий: скопируй папку, поменяй `js/data.js`, создай новое репо и повтори шаги 1-3. Когда клиент захочет свой домен (например, `arqa.kz`), его подключают в **Settings → Pages → Custom domain**.
+
+
+## Мониторинг доступности сайта
+
+В `.github/workflows/uptime.yml` настроена проверка GitHub Pages каждые 15 минут и запуск вручную через вкладку **Actions → Website uptime → Run workflow**. Если сайт не отвечает или возвращает ошибку, workflow создаёт GitHub Issue `Website is unavailable`; последующие сбои добавляются комментариями к той же открытой задаче. После восстановления закройте Issue вручную.
+
+Для работы мониторинга включите GitHub Pages и Actions в настройках репозитория. По умолчанию проверяется `https://baursak007.github.io/barbershop-site/`. Если адрес сайта другой, задайте в **Settings → Secrets and variables → Actions → Variables** переменную `SITE_URL`.

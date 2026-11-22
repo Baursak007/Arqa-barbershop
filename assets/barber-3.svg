@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg3" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#192225"/>
+      <stop offset="100%" stop-color="#0d1416"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6df98"/>
+      <stop offset="100%" stop-color="#c99c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="url(#bg3)"/>
+  <circle cx="100" cy="78" r="42" fill="#233236"/>
+  <!-- Head -->
+  <path d="M64 78 C64 52 80 40 100 40 C120 40 136 52 136 78 C136 90 132 102 124 110 C114 118 86 118 76 110 C68 102 64 90 64 78 Z" fill="#deb492"/>
+  <!-- Textured Buzz / Short Crop Hair -->
+  <path d="M62 60 C64 36 84 26 100 26 C116 26 136 36 138 60 C132 50 116 46 100 46 C84 46 68 50 62 60 Z" fill="#121618"/>
+  <!-- Short Boxed Beard -->
+  <path d="M78 92 C84 98 92 100 100 100 C108 100 116 98 122 92 C124 104 118 116 100 120 C82 116 76 104 78 92 Z" fill="#121618"/>
+  <!-- Modern Leather Barber Cape -->
+  <path d="M42 178 C42 144 66 132 100 132 C134 132 158 144 158 178 Z" fill="#162226"/>
+  <circle cx="160" cy="40" r="18" fill="#121618" stroke="url(#gold3)" stroke-width="2"/>
+  <path d="M155 36 L165 44 M165 36 L155 44" stroke="url(#gold3)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

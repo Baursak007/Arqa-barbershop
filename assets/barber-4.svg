@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg4" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#211d27"/>
+      <stop offset="100%" stop-color="#100d16"/>
+    </linearGradient>
+    <linearGradient id="gold4" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5e1a4"/>
+      <stop offset="100%" stop-color="#c59b27"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="url(#bg4)"/>
+  <circle cx="100" cy="78" r="42" fill="#322a3d"/>
+  <!-- Head -->
+  <path d="M64 78 C64 52 80 40 100 40 C120 40 136 52 136 78 C136 90 132 102 124 110 C114 118 86 118 76 110 C68 102 64 90 64 78 Z" fill="#e2ba99"/>
+  <!-- Undercut Quiff Hair -->
+  <path d="M58 56 C60 30 82 22 104 22 C126 22 144 32 140 56 C130 46 114 42 100 42 C82 42 68 48 58 56 Z" fill="#181420"/>
+  <!-- Full Beard & Mustache -->
+  <path d="M72 86 C80 96 90 102 100 102 C110 102 120 96 128 86 C130 110 120 130 100 134 C80 130 70 110 72 86 Z" fill="#181420"/>
+  <!-- Dark Indigo Apron -->
+  <path d="M42 178 C42 144 66 132 100 132 C134 132 158 144 158 178 Z" fill="#1a1523"/>
+  <circle cx="160" cy="40" r="18" fill="#181420" stroke="url(#gold4)" stroke-width="2"/>
+  <path d="M153 38 L167 38 M160 33 L160 47" stroke="url(#gold4)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

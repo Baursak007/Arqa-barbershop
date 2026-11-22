@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e222d"/>
+      <stop offset="100%" stop-color="#0e1118"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d179"/>
+      <stop offset="100%" stop-color="#c59b27"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="url(#bg)"/>
+  <circle cx="100" cy="78" r="42" fill="#2d3345"/>
+  <!-- Head & Haircut Fade -->
+  <path d="M62 76 C62 50 78 38 100 38 C122 38 138 50 138 76 C138 88 134 100 126 108 C116 118 84 118 74 108 C66 100 62 88 62 76 Z" fill="#e0b896"/>
+  <!-- Pompadour / Modern Crop Hair -->
+  <path d="M58 64 C58 40 76 28 100 28 C124 28 142 40 142 60 C138 55 120 48 100 48 C80 48 64 54 58 64 Z" fill="#1b1c20"/>
+  <!-- Beard & Mustache -->
+  <path d="M74 88 C80 96 90 100 100 100 C110 100 120 96 126 88 C128 106 120 124 100 128 C80 124 72 106 74 88 Z" fill="#1b1c20"/>
+  <!-- Shoulders / Barber Apron -->
+  <path d="M40 178 C40 142 64 130 100 130 C136 130 160 142 160 178 Z" fill="#181c26"/>
+  <!-- Apron straps & badge -->
+  <path d="M78 130 L74 178 M122 130 L126 178" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <rect x="88" y="146" width="24" height="16" rx="4" fill="url(#gold)"/>
+  <!-- Scissors emblem -->
+  <circle cx="160" cy="40" r="18" fill="#141822" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M152 46 L168 34 M152 34 L168 46" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
