@@ -14,11 +14,12 @@ const CONFIG = {
   brand: "ARQA",
   tagline: "Сеть концептуальных барбершопов в Астане",
   city: "Астана",
-  phone: "+7 700 710 01 01",
-  whatsapp: "77007100101",
-  telegram: "arqa_barber_bot",
+  phone: "+7 706 421 20 67",
+  whatsapp: "77064212067",
+  telegram: "arqa1_bot",
   instagram: "https://instagram.com/arqa.barbershop",
   map2gis: "https://2gis.kz/astana",
+  siteUrl: "https://baursak007.github.io/barbershop-site",
   apiBase: "/api", // Подключение к единому серверу и базе bookings.db
   operatingHours: "Ежедневно с 09:00 до 22:00",
   
@@ -28,7 +29,7 @@ const CONFIG = {
     bin: "210440028912",
     legalAddress: "Республика Казахстан, г. Астана, район Есиль, ул. Достык, 16",
     contactEmail: "legal@arqa-barber.kz",
-    supportPhone: "+7 700 710 01 01"
+    supportPhone: "+7 706 421 20 67"
   }
 };
 
