@@ -9,3 +9,9 @@ node_modules/
 
 __pycache__/
 *.pyc
+
+# Local booking data and SQLite sidecar files
+*.db
+*.db-*
+*.sqlite3
+*.sqlite3-*

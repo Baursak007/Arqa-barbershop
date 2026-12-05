@@ -15,20 +15,20 @@ import json
 import time
 import urllib.request
 import urllib.parse
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 # Import shared database engine
 try:
     from database import (
         get_branches, get_services, get_barbers, 
         get_available_slots, create_booking, 
-        get_client_bookings, cancel_booking
+        find_booking, now, BookingError
     )
 except ImportError:
     from .database import (
         get_branches, get_services, get_barbers, 
         get_available_slots, create_booking, 
-        get_client_bookings, cancel_booking
+        find_booking, now, BookingError
     )
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
@@ -42,7 +42,7 @@ CHAT_STATES = {}
 def call_tg_api(method, payload):
     """Executes a Telegram Bot API HTTP request."""
     if TELEGRAM_TOKEN == "YOUR_BOT_TOKEN_HERE":
-        print(f"[TG Mock API] Call {method} with payload: {payload.get('text', payload.get('message_id', ''))[:40]}...")
+        print(f"[TG Mock API] {method}")
         return {"ok": True, "result": {}}
 
     url = f"{API_BASE}/{method}"
@@ -52,8 +52,8 @@ def call_tg_api(method, payload):
         with urllib.request.urlopen(req, timeout=10) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except Exception as e:
-        print(f"[TG API Error] {e}")
-        return {"ok": False, "error": str(e)}
+        print(f"[TG API Error] {type(e).__name__}")
+        return {"ok": False}
 
 
 def send_message(chat_id, text, reply_markup=None):
@@ -84,7 +84,10 @@ def handle_tg_update(update):
     # 1. Callback Query (Inline button clicked)
     if "callback_query" in update:
         cb = update["callback_query"]
-        chat_id = cb["message"]["chat"]["id"]
+        chat = cb.get("message", {}).get("chat", {})
+        if chat.get("type") != "private":
+            return
+        chat_id = chat["id"]
         msg_id = cb["message"]["message_id"]
         data = cb.get("data", "")
         call_tg_api("answerCallbackQuery", {"callback_query_id": cb["id"]})
@@ -100,6 +103,8 @@ def handle_tg_update(update):
 
         # Start Booking -> Choose Branch
         if data == "nav_book":
+            session["data"].clear()
+            session["state"] = None
             branches = get_branches()
             keyboard = []
             for b in branches:
@@ -121,7 +126,7 @@ def handle_tg_update(update):
             return
 
         # Choose Service -> Choose Barber
-        if data.startswith("srv_"):
+        if data.startswith("srv_") and "branch_id" in booking_data:
             service_id = data[4:]
             booking_data["service_id"] = service_id
             barbers = get_barbers(booking_data["branch_id"])
@@ -133,11 +138,11 @@ def handle_tg_update(update):
             return
 
         # Choose Barber -> Choose Date
-        if data.startswith("bar_"):
+        if data.startswith("bar_") and "service_id" in booking_data:
             barber_id = data[4:]
             booking_data["barber_id"] = barber_id
             keyboard = []
-            today = datetime.now()
+            today = now()
             for i in range(4):
                 d = today + timedelta(days=i)
                 label = ["Сегодня", "Завтра", "Послезавтра"][i] if i < 3 else d.strftime("%d.%m")
@@ -148,10 +153,16 @@ def handle_tg_update(update):
             return
 
         # Choose Date -> Choose Time Slot (Atomic query from database!)
-        if data.startswith("dt_"):
+        if data.startswith("dt_") and "barber_id" in booking_data:
             d_str = data[3:]
             booking_data["date"] = d_str
-            slots = get_available_slots(booking_data["barber_id"], d_str)
+            try:
+                slots = get_available_slots(booking_data["barber_id"], d_str, booking_data["service_id"])
+            except BookingError as error:
+                edit_message(chat_id, msg_id, str(error), {"inline_keyboard": [
+                    [{"text": "Начать заново", "callback_data": "nav_book"}],
+                ]})
+                return
             
             row = []
             keyboard = []
@@ -179,7 +190,7 @@ def handle_tg_update(update):
             return
 
         # Choose Time Slot -> Confirm & Ask phone/name
-        if data.startswith("tm_"):
+        if data.startswith("tm_") and "date" in booking_data:
             slot_time = data[3:]
             booking_data["time"] = slot_time
             session["state"] = "AWAITING_NAME"
@@ -190,7 +201,7 @@ def handle_tg_update(update):
                 f"⏰ Выбрано время: *{slot_time}*\n\n"
                 f"👤 Пожалуйста, напишите в ответном сообщении ваше *Имя и Телефон* через запятую.\n\n"
                 f"_Пример: Азамат, +7 701 555 12 34_\n\n"
-                f"🔒 Данные защищены в соответствии с Законом РК «О персональных данных»."
+                "Отправляя контакты, вы соглашаетесь, что ARQA использует их для организации визита."
             )
             return
 
@@ -204,16 +215,18 @@ def handle_tg_update(update):
 
         # View My Bookings
         if data == "nav_my":
-            session["state"] = "AWAITING_PHONE_FOR_LOOKUP"
+            session["state"] = "AWAITING_BOOKING_CODE"
             edit_message(
                 chat_id, msg_id,
-                "📋 Напишите ваш номер телефона (например, +7 700 123 45 67), чтобы найти активные записи в ARQA:"
+                "Введите код управления из подтверждения записи."
             )
             return
 
     # 2. Text Message
     if "message" in update and "text" in update["message"]:
         msg = update["message"]
+        if msg["chat"].get("type") != "private":
+            return
         chat_id = msg["chat"]["id"]
         text = msg["text"].strip()
         user_info = msg.get("from", {})
@@ -248,7 +261,8 @@ def handle_tg_update(update):
                 barber_id=booking_data["barber_id"],
                 booking_date=booking_data["date"],
                 time_slot=booking_data["time"],
-                source="telegram"
+                source="telegram",
+                consent_at=now().isoformat()
             )
 
             session["state"] = None
@@ -257,7 +271,7 @@ def handle_tg_update(update):
                 success_text = (
                     "🎉 *ВЫ УСПЕШНО ЗАПИСАНЫ В ARQA!* 🎉\n\n"
                     f"🔖 *Номер бронирования: #{res['booking_id']}*\n"
-                    f"👤 Клиент: {r['client_name']} ({r['client_phone']})\n"
+                    f"Код управления: `{res['booking_code']}`\n"
                     f"📍 Филиал: *{r['branch_name']}*\n"
                     f"   Адрес: {r['branch_address']}\n"
                     f"📅 Дата: *{r['booking_date']}* в *{r['time_slot']}*\n"
@@ -272,28 +286,22 @@ def handle_tg_update(update):
                 err_text = (
                     "⚠️ *Не удалось записаться:*\n\n"
                     f"{res['message']}\n\n"
-                    "Этот слот только что занял другой клиент на сайте или в WhatsApp."
                 )
                 markup = {"inline_keyboard": [[{"text": "📅 Выбрать другое время", "callback_data": f"dt_{booking_data.get('date', '')}"}]]}
                 send_message(chat_id, err_text, markup)
             return
 
-        if current_state == "AWAITING_PHONE_FOR_LOOKUP":
-            bookings = get_client_bookings(text)
+        if current_state == "AWAITING_BOOKING_CODE":
+            booking = find_booking(text)
             session["state"] = None
-            if not bookings:
-                send_message(chat_id, f"По номеру {text} активных записей не найдено.", {"inline_keyboard": [[{"text": "📅 Записаться", "callback_data": "nav_book"}]]})
-            else:
-                resp = f"📋 *Записи по номеру {text}:*\n"
-                for b in bookings:
-                    st = "✅" if b["status"] == "confirmed" else "❌"
-                    resp += (
-                        f"\n{st} *Запись #{b['id']}* ({b['status']})\n"
-                        f"📅 {b['booking_date']} в {b['time_slot']}\n"
-                        f"📍 {b['branch_name']} · {b['barber_name']}\n"
-                        f"✂️ {b['service_name']}\n"
-                    )
-                send_message(chat_id, resp, {"inline_keyboard": [[{"text": "« В меню", "callback_data": "nav_menu"}]]})
+            reply = "Запись с таким кодом не найдена."
+            if booking:
+                reply = (
+                    f"Запись №{booking['booking_id']}: {booking['service_name']}\n"
+                    f"{booking['booking_date']}, {booking['time_slot']} · {booking['branch_name']}\n"
+                    + ("Отменена" if booking["status"] == "cancelled" else "Подтверждена")
+                )
+            send_message(chat_id, reply, {"inline_keyboard": [[{"text": "« В меню", "callback_data": "nav_menu"}]]})
             return
 
         # Default fallback

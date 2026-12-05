@@ -1,0 +1,292 @@
+{
+  "branches": [
+    {
+      "id": "branch-esil",
+      "name": "ARQA Есиль",
+      "district": "Левый берег",
+      "address": "ул. Достык, 16 (рядом с монументом Байтерек)",
+      "phone": "+7 706 421 20 67",
+      "hours": "10:00–22:00",
+      "map_url": null
+    },
+    {
+      "id": "branch-expo",
+      "name": "ARQA Expo",
+      "district": "Левый берег",
+      "address": "пр. Мангилик Ел, 53 (напротив EXPO)",
+      "phone": "+7 706 421 20 67",
+      "hours": "10:00–22:00",
+      "map_url": null
+    },
+    {
+      "id": "branch-saryarka",
+      "name": "ARQA Сарыарка",
+      "district": "Правый берег",
+      "address": "пр. Сарыарка, 17 (напротив сквера)",
+      "phone": "+7 706 421 20 67",
+      "hours": "10:00–21:00",
+      "map_url": null
+    },
+    {
+      "id": "branch-almaty",
+      "name": "ARQA Алматы",
+      "district": "Правый берег",
+      "address": "ул. Кенесары, 40 (ЖК 7 Континент)",
+      "phone": "+7 706 421 20 67",
+      "hours": "10:00–21:00",
+      "map_url": null
+    },
+    {
+      "id": "branch-center",
+      "name": "ARQA Центр",
+      "district": "Центр",
+      "address": "пр. Республики, 24 (ТД Артем)",
+      "phone": "+7 706 421 20 67",
+      "hours": "09:00–22:00",
+      "map_url": null
+    },
+    {
+      "id": "branch-dostyk",
+      "name": "ARQA Достык",
+      "district": "Центр",
+      "address": "ул. Кунаева, 12/1 (БЦ На Водно-Зеленом)",
+      "phone": "+7 706 421 20 67",
+      "hours": "09:00–22:00",
+      "map_url": null
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-haircut",
+      "name": "Мужская стрижка",
+      "category": "Стрижки",
+      "duration_min": 45,
+      "price_junior": 4500,
+      "price_barber": 5500,
+      "price_top": 7000,
+      "description": "Мытье головы до и после, индивидуальный подбор формы, стрижка ножницами и машинкой, укладка премиум-стайлингом."
+    },
+    {
+      "id": "srv-teen",
+      "name": "Подростковая стрижка (12–16 лет)",
+      "category": "Стрижки",
+      "duration_min": 45,
+      "price_junior": 3500,
+      "price_barber": 4500,
+      "price_top": 5500,
+      "description": "Стильная молодежная стрижка с учетом текстуры волос, мытье и укладка."
+    },
+    {
+      "id": "srv-kids",
+      "name": "Детская стрижка (3–11 лет)",
+      "category": "Стрижки",
+      "duration_min": 40,
+      "price_junior": 3000,
+      "price_barber": 4000,
+      "price_top": 5000,
+      "description": "Аккуратная стрижка в дружелюбной атмосфере, любимые мультфильмы и подарок."
+    },
+    {
+      "id": "srv-student",
+      "name": "Стрижка для студентов (будни)",
+      "category": "Стрижки",
+      "duration_min": 45,
+      "price_junior": 3500,
+      "price_barber": 4500,
+      "price_top": 5500,
+      "description": "Скидка по студенческому билету с 10:00 до 15:00 в будние дни."
+    },
+    {
+      "id": "srv-beard",
+      "name": "Коррекция и моделирование бороды",
+      "category": "Борода",
+      "duration_min": 35,
+      "price_junior": 3000,
+      "price_barber": 3500,
+      "price_top": 4500,
+      "description": "Распаривание горячим полотенцем, подравнивание контуров шейвером/опасной бритвой, нанесение ухаживающего масла."
+    },
+    {
+      "id": "srv-shave",
+      "name": "Королевское бритьё",
+      "category": "Борода",
+      "duration_min": 45,
+      "price_junior": 3500,
+      "price_barber": 4000,
+      "price_top": 5000,
+      "description": "Классический ритуал бритья опасной бритвой с горячим компрессом и успокаивающим лосьоном."
+    },
+    {
+      "id": "srv-combo",
+      "name": "Стрижка + Моделирование бороды",
+      "category": "Комплексы",
+      "duration_min": 70,
+      "price_junior": 7000,
+      "price_barber": 8500,
+      "price_top": 11000,
+      "description": "Полный комплекс обновления образа: стрижка волос и уход за бородой по спеццене."
+    },
+    {
+      "id": "srv-father-son",
+      "name": "Папа + Сын",
+      "category": "Комплексы",
+      "duration_min": 80,
+      "price_junior": 7000,
+      "price_barber": 8500,
+      "price_top": 11000,
+      "description": "Две стрижки в соседних креслах. Приятное совместное время для отца и сына."
+    },
+    {
+      "id": "srv-gray",
+      "name": "Камуфлирование седины",
+      "category": "Уход",
+      "duration_min": 30,
+      "price_junior": 5000,
+      "price_barber": 5500,
+      "price_top": 6500,
+      "description": "Естественное тонирование седины за 15 минут без эффекта окрашенных волос."
+    },
+    {
+      "id": "srv-face",
+      "name": "Черная маска и чистка лица",
+      "category": "Уход",
+      "duration_min": 35,
+      "price_junior": 3500,
+      "price_barber": 4000,
+      "price_top": 5000,
+      "description": "Глубокое очищение пор, отшелушивание омертвевших клеток и увлажнение кожи лица."
+    }
+  ],
+  "barbers": [
+    {
+      "id": "barber-101",
+      "branch_id": "branch-esil",
+      "name": "Арман Сериков",
+      "tier": "Топ-барбер",
+      "experience": "7 лет",
+      "rating": 4.95,
+      "avatar_url": "assets/barber-1.svg",
+      "bio": "Призер чемпионатов барберинга KZ. Эксперт по сложным фейдам и бородам."
+    },
+    {
+      "id": "barber-102",
+      "branch_id": "branch-esil",
+      "name": "Дидар Касымов",
+      "tier": "Старший барбер",
+      "experience": "4 года",
+      "rating": 4.9,
+      "avatar_url": "assets/barber-2.svg",
+      "bio": "Специализируется на классических британских стрижках и текстурировании."
+    },
+    {
+      "id": "barber-103",
+      "branch_id": "branch-esil",
+      "name": "Нурлан Омаров",
+      "tier": "Барбер",
+      "experience": "2 года",
+      "rating": 4.85,
+      "avatar_url": "assets/barber-3.svg",
+      "bio": "Аккуратный мастер с чутким вниманием к пожеланиям клиента."
+    },
+    {
+      "id": "barber-201",
+      "branch_id": "branch-expo",
+      "name": "Батырхан Жумабай",
+      "tier": "Топ-барбер",
+      "experience": "8 лет",
+      "rating": 4.98,
+      "avatar_url": "assets/barber-4.svg",
+      "bio": "Мастер международного уровня. Виртуозное владение опасной бритвой."
+    },
+    {
+      "id": "barber-202",
+      "branch_id": "branch-expo",
+      "name": "Аслан Ибраев",
+      "tier": "Старший барбер",
+      "experience": "5 лет",
+      "rating": 4.91,
+      "avatar_url": "assets/barber-1.svg",
+      "bio": "Специалист по кропам, маллетам и бороде любой густоты."
+    },
+    {
+      "id": "barber-301",
+      "branch_id": "branch-saryarka",
+      "name": "Ерлан Бексултанов",
+      "tier": "Топ-барбер",
+      "experience": "9 лет",
+      "rating": 4.96,
+      "avatar_url": "assets/barber-2.svg",
+      "bio": "Основатель авторской методики коррекции бороды под форму челюсти."
+    },
+    {
+      "id": "barber-302",
+      "branch_id": "branch-saryarka",
+      "name": "Максат Толегенов",
+      "tier": "Барбер",
+      "experience": "3 года",
+      "rating": 4.88,
+      "avatar_url": "assets/barber-3.svg",
+      "bio": "Быстро, чисто и с идеальной геометрией стрижки."
+    },
+    {
+      "id": "barber-401",
+      "branch_id": "branch-almaty",
+      "name": "Алихан Смагулов",
+      "tier": "Старший барбер",
+      "experience": "5 лет",
+      "rating": 4.92,
+      "avatar_url": "assets/barber-4.svg",
+      "bio": "Мастер идеальных переходов и стильного стайлинга."
+    },
+    {
+      "id": "barber-402",
+      "branch_id": "branch-almaty",
+      "name": "Ильяс Махмутов",
+      "tier": "Барбер",
+      "experience": "2 года",
+      "rating": 4.86,
+      "avatar_url": "assets/barber-1.svg",
+      "bio": "Молодой талантливый барбер, отличный контакт с детьми."
+    },
+    {
+      "id": "barber-501",
+      "branch_id": "branch-center",
+      "name": "Рустем Даулетов",
+      "tier": "Топ-барбер",
+      "experience": "10 лет",
+      "rating": 4.99,
+      "avatar_url": "assets/barber-2.svg",
+      "bio": "Легенда мужских стрижек столицы. Высочайший уровень сервиса."
+    },
+    {
+      "id": "barber-502",
+      "branch_id": "branch-center",
+      "name": "Кайрат Алимжанов",
+      "tier": "Старший барбер",
+      "experience": "4 года",
+      "rating": 4.89,
+      "avatar_url": "assets/barber-3.svg",
+      "bio": "Мастер по удлиненным мужским стрижкам и оформлению усов."
+    },
+    {
+      "id": "barber-601",
+      "branch_id": "branch-dostyk",
+      "name": "Данияр Мусин",
+      "tier": "Топ-барбер",
+      "experience": "6 лет",
+      "rating": 4.94,
+      "avatar_url": "assets/barber-4.svg",
+      "bio": "Премиальное обслуживание, точный подбор стиля под деловой дресс-код."
+    },
+    {
+      "id": "barber-602",
+      "branch_id": "branch-dostyk",
+      "name": "Тимур Куанышев",
+      "tier": "Барбер",
+      "experience": "3 года",
+      "rating": 4.87,
+      "avatar_url": "assets/barber-1.svg",
+      "bio": "Безупречная техника Fade и королевское бритье."
+    }
+  ]
+}
