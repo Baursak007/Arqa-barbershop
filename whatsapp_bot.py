@@ -5,30 +5,28 @@ Connects directly to the shared SQLite database (database.py) to ensure
 synchronized slot booking with Telegram Bot and Website.
 Clients cannot double-book slots at the same time.
 
-Supports:
-1. Meta WhatsApp Cloud API Webhook (official)
-2. Twilio WhatsApp Webhook
-3. Local Interactive Terminal Test Mode (run: python3 whatsapp_bot.py --interactive)
+Used by the Meta Cloud API webhook and authenticated messaging adapters.
+Local dialogue test: python3 whatsapp_bot.py --interactive
 """
 
 import os
 import sys
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 # Import shared database engine
 try:
     from database import (
         get_branches, get_services, get_barbers, 
         get_available_slots, create_booking, 
-        get_client_bookings, cancel_booking
+        get_client_bookings, cancel_booking, now, BookingError, init_db
     )
 except ImportError:
     from .database import (
         get_branches, get_services, get_barbers, 
         get_available_slots, create_booking, 
-        get_client_bookings, cancel_booking
+        get_client_bookings, cancel_booking, now, BookingError, init_db
     )
 
 # In-memory session state machine for active chats
@@ -242,7 +240,7 @@ def handle_message(user_phone, text):
             session["state"] = STATE_CHOOSE_DATE
             
             # Generate next 4 days options
-            today = datetime.now()
+            today = now()
             days = []
             for i in range(4):
                 d = today + timedelta(days=i)
@@ -272,11 +270,16 @@ def handle_message(user_phone, text):
                 session["state"] = STATE_CHOOSE_TIME
 
                 # Check atomic slot availability from database!
-                slots = get_available_slots(data["barber"]["id"], selected_date)
+                try:
+                    slots = get_available_slots(data["barber"]["id"], selected_date, data["service"]["id"])
+                except BookingError as error:
+                    session["state"] = STATE_CHOOSE_DATE
+                    return f"{error}\nОтправьте *0*, чтобы вернуться в меню."
                 free_slots = [s for s in slots if s["is_available"]]
                 session["free_slots"] = free_slots
 
                 if not free_slots:
+                    session["state"] = STATE_CHOOSE_DATE
                     return (
                         f"К сожалению, у мастера {data['barber']['name']} на {selected_date} нет свободных окон.\n\n"
                         "Отправьте *0*, чтобы выбрать другого мастера или другую дату."
@@ -347,14 +350,14 @@ def handle_message(user_phone, text):
             f"📅 Дата: *{data['date']}*\n"
             f"⏰ Время: *{data['time']}*\n"
             f"💰 Стоимость: *{price:,} ₸*\n\n"
-            "Нажимая «Подтвердить», вы соглашаетесь с Политикой обработки персональных данных и условиями Публичной оферты ARQA.\n\n"
+            "Подтверждая запись, вы соглашаетесь, что ARQA использует ваши контакты для организации визита.\n\n"
             "Отправьте *1* для подтверждения записи\n"
             "Отправьте *0* для отмены"
         )
 
     # STATE: CONFIRM
     elif state == STATE_CONFIRM:
-        if text == "1" or "да" in text.lower() or "подтвержд" in text.lower():
+        if text.lower() in {"1", "да", "подтвердить"}:
             # ATOMIC BOOKING WITH LOCK CHECK IN DATABASE
             res = create_booking(
                 client_name=data["name"],
@@ -364,7 +367,8 @@ def handle_message(user_phone, text):
                 barber_id=data["barber"]["id"],
                 booking_date=data["date"],
                 time_slot=data["time"],
-                source="whatsapp"
+                source="whatsapp",
+                consent_at=now().isoformat()
             )
 
             reset_user_session(user_phone)
@@ -373,7 +377,8 @@ def handle_message(user_phone, text):
                 receipt = res["receipt"]
                 return (
                     "🎉 *ВЫ УСПЕШНО ЗАПИСАНЫ!* 🎉\n\n"
-                    f"🔖 *Номер бронирования: #{res['booking_id']}*\n\n"
+                    f"🔖 *Номер бронирования: #{res['booking_id']}*\n"
+                    f"Код управления: `{res['booking_code']}`\n\n"
                     f"📍 *Куда подойти:* {receipt['branch_name']}\n"
                     f"   {receipt['branch_address']}\n"
                     f"📅 *Когда:* {receipt['booking_date']} в {receipt['time_slot']}\n"
@@ -388,7 +393,6 @@ def handle_message(user_phone, text):
                 return (
                     f"⚠️ *Не удалось завершить запись:*\n\n"
                     f"{res['message']}\n\n"
-                    "Слот занял другой клиент в Telegram или на сайте прямо сейчас.\n"
                     "Отправьте *1*, чтобы выбрать другое время."
                 )
         else:
@@ -401,6 +405,7 @@ def handle_message(user_phone, text):
 # CLI interactive mode for developer testing
 if __name__ == "__main__":
     if "--interactive" in sys.argv or len(sys.argv) == 1:
+        init_db()
         print("\n" + "="*60)
         print("  ARQA BARBERSHOP - WHATSAPP BOT INTERACTIVE SIMULATOR")
         print("  Testing dialogue flow directly with bookings.db")

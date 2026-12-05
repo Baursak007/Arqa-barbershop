@@ -1,16 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8df95"/>
-      <stop offset="50%" stop-color="#d4af37"/>
-      <stop offset="100%" stop-color="#aa8214"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#0c0e14"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.6"/>
-  <!-- ARQA Monogram & Barbershop Scissors Symbol -->
-  <path d="M18 48 L32 16 L46 48 L38 48 L32 32 L26 48 Z" fill="url(#gold)"/>
-  <circle cx="32" cy="27" r="3.5" fill="#0c0e14"/>
-  <!-- Razor Blade Line Accent -->
-  <line x1="16" y1="52" x2="48" y2="52" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#a42a20" d="M0 0h64v64H0z"/>
+  <path fill="#fff8ec" d="M13 47 28 17h8l15 30h-9l-4-8H26l-4 8zm16-15h6l-3-7z"/>
+  <path fill="#fff8ec" d="M37 47h14l-5-8h-8z"/>
 </svg>
